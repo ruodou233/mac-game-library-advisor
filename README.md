@@ -26,11 +26,11 @@ Your Steam library is full of Windows games and you're on a Mac. The usual move 
 
 **每次都现搜，不吃老本。** Mac 游戏兼容性变得比攻略还快，半年前的结论经常已经过期。每次检查都重新搜 Steam 商店页、AppleGamingWiki、Whisky 社区、PCGamingWiki、ProtonDB，以及 GitHub、Reddit、B 站、YouTube 上的近期实测，不依赖任何内置名单。
 
-**免费优先，现成的优先。** Whisky、GPTK、串流、本机已装的 CrossOver 都是默认选项。Parallels 这类付费方案，你不问就不提。
+**免费优先，现成的优先。** 还在更新的免费兼容层（Bridgeplay、Whisky 社区分支等）、GPTK、串流、本机已装的 CrossOver 都是默认选项；推荐前先看工具最近一次发版，Whisky 原版 2025-04 已归档停更，不作首选。Parallels 这类付费方案，你不问就不提。
 
 **Always search fresh, never from memory.** Mac compatibility rots faster than a walkthrough. Every check re-searches the Steam store page, AppleGamingWiki, the Whisky community, PCGamingWiki, ProtonDB, plus recent hands-on reports from GitHub, Reddit, Bilibili and YouTube. There is no built-in list of "known good" games.
 
-**Free first, and use what's already installed.** Whisky, GPTK, game streaming and a locally installed CrossOver are all default options. Paid tools like Parallels come up only if you ask about them.
+**Free first, and use what's already installed.** Actively maintained free compatibility layers (Bridgeplay, the Whisky community fork, etc.), GPTK, game streaming and a locally installed CrossOver are all default options. Each tool's latest release is checked before it gets recommended; the original Whisky was archived in April 2025 and is no longer a first pick. Paid tools like Parallels come up only if you ask about them.
 
 ## 装到哪里 / Installation
 

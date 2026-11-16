@@ -17,7 +17,7 @@ description: 当用户想检查 Steam 游戏库在 Mac 上的可玩性（原生/
 
 - Mac 游戏兼容性变化快，每次都搜索最新资料，不凭旧知识下结论。
 - Mac 原生游戏和需要兼容方案的游戏必须分开列，不混在一起。
-- 只推荐免费兼容方案（Whisky、GPTK 等）。付费方案（CrossOver、Parallels）仅在用户主动问起时提及。
+- 免费优先、本机已装的优先。Wine 前端换代快，推荐前先看工具最近一次发版，停更的不作首选（Whisky 原版 2025-04 已归档停更）。付费方案（Parallels，以及本机没装的 CrossOver）仅在用户主动问起时提及。
 - 不默认下载、安装、购买或修改系统设置，所有安装操作必须先询问用户。
 - Skill 不包含任何私人信息（Steam ID、登录状态、浏览器路径），可直接分享给他人。
 
@@ -49,7 +49,7 @@ description: 当用户想检查 Steam 游戏库在 Mac 上的可玩性（原生/
 Steam 显示苹果标志或官方提供 macOS 版本。简单列出即可，用户自己能看到。
 
 **B. 无原生，但兼容效果好**
-通过 Whisky、GPTK 等免费方案可运行。重点标注运行效果（流畅 / 基本可玩 / 勉强能跑）和 Mod 是否可用。
+通过免费兼容层、GPTK 等方案可运行。重点标注运行效果（流畅 / 基本可玩 / 勉强能跑）和 Mod 是否可用。
 
 **C. 无原生，兼容效果差或不可行**
 因反作弊、严重兼容问题、图形 API 不支持等原因，目前在 Mac 上体验很差或无法运行。标注原因和替代建议（如串流）。
@@ -63,7 +63,7 @@ Steam 显示苹果标志或官方提供 macOS 版本。简单列出即可，用�
 
 ### 5. 安装配置（如用户需要）
 
-用户确认要安装后，AI 可以直接协助完成 Whisky/GPTK 的配置、Mod 的安装等操作。但必须先获得用户确认。
+用户确认要安装后，AI 可以直接协助完成兼容层/GPTK 的配置、Mod 的安装等操作。但必须先获得用户确认。
 
 ## 兼容资料搜索
 
@@ -71,7 +71,7 @@ Steam 显示苹果标志或官方提供 macOS 版本。简单列出即可，用�
 
 1. **Steam 商店页** — 确认平台支持、AppID、评价、体积、反作弊/启动器线索
 2. **AppleGamingWiki** — 兼容记录和运行效果
-3. **Whisky 社区** — 免费方案的兼容情况
+3. **免费兼容层的社区与兼容列表**（如 Bridgeplay 兼容列表、Whisky 社区分支）— 免费方案的兼容情况
 4. **PCGamingWiki** — 启动器、反作弊、Mod、存档路径、图形 API
 5. **ProtonDB** — 间接参考（Linux 可运行不等于 Mac 可运行，但能提示反作弊和图形 API 信息）
 6. **macgamers.org** — CrossOver 实测报告（机型、帧率、安装方式）
@@ -79,18 +79,17 @@ Steam 显示苹果标志或官方提供 macOS 版本。简单列出即可，用�
 
 ## 兼容方案
 
-只推荐免费方案：
+免费优先，本机已装的优先。推荐某个工具前，先看它最近一次发版（GitHub Releases），停更的不作首选：
 
 | 方案 | 说明 |
 |---|---|
-| CrossOver | 本机已装有就直接用（即使显示"试用版"），复用现成工具成本最低 |
-| Whisky | 免费开源，2024 底停止维护，macOS 26+ 不作首选 |
+| 免费 Wine 前端 | 截至 2026-11 仍在更新的：Bridgeplay（让 Windows 游戏直接出现在 Mac 版 Steam 里，需 Apple Silicon + macOS 26+）、Whisky 社区分支 frankea/Whisky（macOS 15+，用 `brew install --cask frankea/whisky/whisky` 安装，默认的 `whisky` cask 仍是原版）、Sikarugir（Wineskin 后继，把单个游戏封装成 App）。Whisky 原版 2025-04 已归档停更，不作首选 |
 | GPTK (Game Porting Toolkit) | Apple 官方底层翻译层，需手动配置 |
 | PlayCover | 仅限 iOS/iPadOS 游戏，不用于 Steam Windows 游戏 |
 | 串流 | 用户有 Windows PC 时可用 Steam Remote Play 等，适合反作弊网游 |
 | NW.js 原生 | 见下方「NW.js 游戏专用路线」 |
 
-付费方案（Parallels）仅在用户主动询问时介绍。注意：带 Steamworks（steam_api64.dll）的 Windows 游戏需在兼容层内运行已登录的 Steam 客户端；家庭共享游戏同时只能一人启动（Shared library locked = 所有者占用，等空闲即可）。
+CrossOver 是付费方案，本机已装有就直接用（即使显示"试用版"），复用现成工具成本最低；本机没装的 CrossOver 和 Parallels 一样，仅在用户主动询问时介绍。注意：带 Steamworks（steam_api64.dll）的 Windows 游戏需在兼容层内运行已登录的 Steam 客户端；家庭共享游戏同时只能一人启动（Shared library locked = 所有者占用，等空闲即可）。
 
 ### NW.js 游戏专用路线（RPG Maker MV/MZ 等）
 
