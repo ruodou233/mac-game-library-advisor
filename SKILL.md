@@ -38,7 +38,7 @@ description: 当用户想检查 Steam 游戏库在 Mac 上的可玩性（原生/
 
 尽量获取：游戏名、AppID、游玩时长、Steam 平台支持标志、评价量和好评率、类型标签。
 
-如果无法直接读取，提示用户可以提供：公开库链接、截图、导出列表、手动贴游戏名。
+Mac 上装了 Steam 的，先读 `~/Library/Application Support/Steam/userdata/*/config/localconfig.vdf`（有多个目录时取条目最多的），里面有每个游戏的 `Playtime`（分钟）和 `LastPlayed`，不用登录。读不到时，请用户提供公开库链接、截图、导出列表或手动贴游戏名。
 
 ### 3. 分类检查
 
@@ -66,7 +66,13 @@ Steam 显示苹果标志或官方提供 macOS 版本。简单列出即可，用�
 
 ## 兼容资料搜索
 
-每次都应搜索最新资料。优先来源：
+先用免登录接口批量过一遍，再对剩下的游戏搜网页。这些是第三方或未公开文档的接口，失效就直接搜网页：
+
+- Steam `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=...`（`data_request.include_platforms`），一次查几十个 AppID 是否 Mac 原生
+- AppleGamingWiki `index.php?title=Special:CargoExport&tables=Compatibility_macOS&fields=_pageName,native,rosetta_2,crossover,wine&where=_pageName IN (...)&format=json`，按页面名批量取各方案评级；细节读该页 `action=raw`
+- AreWeAntiCheatYet `games.json`，查用的哪种反作弊（它的 status 是 Linux 的）
+
+搜网页时优先来源：
 
 1. **Steam 商店页** — 确认平台支持、AppID、评价、体积、反作弊/启动器线索
 2. **AppleGamingWiki** — 兼容记录和运行效果
@@ -156,6 +162,8 @@ Steam 库中 language=schinese 的 depot 可用控制台 `download_depot <appid>
 3. 与用户高时长游戏有具体相似点
 4. Mac 原生或兼容效果好
 5. 标注当前价格和折扣信息
+
+候选可以从 Steam `search/results/?json=1&os=mac&tags=<标签ID>&sort_by=Reviews_DESC` 和 `recommended/morelikethis/<appid>/` 取。
 
 ### 推荐输出要求
 
