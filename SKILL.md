@@ -97,6 +97,7 @@ CrossOver 是付费方案，本机已装有就直接用（即使显示"试用版
 - 必须用 arm64 原生版 NW.js（0.82+）；Intel 旧版走 Rosetta 会约一半概率开机段错误闪退
 - arm64 新版要求 `package.json` 的 `name` 非空，空字符串只会显示欢迎页
 - 存档在 `www/save/`，可直接改 JSON 做数值/解锁修改
+- 想要官方中文素材、而游戏在 Steam 上有简中 depot 时，可以用 Steam 的 `download_depot` 拿；只给 Windows 安装器的补丁，用本机已有的 Wine 前端跑完向导即可，GBK 中文界面乱码不影响安装
 
 ## 兼容效果评估
 
